@@ -451,4 +451,4 @@ function duocSua(file, agent, tuyChon) {
 }
 
 if (require.main === module) main();
-module.exports = { tuKiem, duocSua };
+module.exports = { tuKiem, duocSua, laneCuaFile };
