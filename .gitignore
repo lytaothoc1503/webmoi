@@ -1,6 +1,6 @@
 node_modules/
 .env
-AGENTS.md
+# AGENTS.md được commit để Codex và ChatGPT đọc cùng một quy tắc. Không ghi bí mật vào file đó.
 
 .wrangler/
 

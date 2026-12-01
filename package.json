@@ -1,6 +1,7 @@
 {
   "scripts": {
     "start": "servor --reload",
+    "phan-cong": "node scripts/phan-cong.js",
     "build": "echo \"Static site, no build step required\"",
     "prepare": "node scripts/bat-hook.js",
     "thong-bao": "wrangler deploy --config cloudflare/thong-bao/wrangler.jsonc",

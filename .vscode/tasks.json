@@ -12,6 +12,26 @@
             "type": "shell",
             "command": "powershell -Command \"[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false); node scripts/kiem-tra.js\"",
             "problemMatcher": []
+        },
+        {
+            "label": "Phân công Agent",
+            "type": "shell",
+            "command": "node scripts/phan-cong.js xem",
+            "problemMatcher": []
+        },
+        {
+            "label": "Giao việc cho Agent",
+            "type": "shell",
+            "command": "node scripts/phan-cong.js giao \"${input:viecAgent}\"",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "viecAgent",
+            "type": "promptString",
+            "description": "Việc cần giao (ví dụ: sửa giá phòng trên trang chủ)",
+            "default": "sửa giao diện trang chủ"
         }
     ]
 }

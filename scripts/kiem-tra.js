@@ -5,7 +5,7 @@ const loi = [];
 const bao = (m) => loi.push(m);
 
 // 1. Cú pháp các file JavaScript
-for (const f of ['config.js', 'data.js', 'app.js', 'account.js', 'i18n.js', 'admin-auth.js', 'phieu.js', 'bieu-mau.js', 'ai-tro-ly.js']) {
+for (const f of ['config.js', 'data.js', 'app.js', 'account.js', 'i18n.js', 'admin-auth.js', 'phieu.js', 'bieu-mau.js', 'ai-tro-ly.js', 'scripts/phan-cong.js']) {
   try { cp.execFileSync(process.execPath, ['--check', path.join(root, f)], { stdio: 'pipe' }); }
   catch (e) { bao(`${f}: sai cú pháp JavaScript. ${String(e.stderr || e.message).split('\n').slice(0, 3).join(' ')}`); }
 }
@@ -47,4 +47,5 @@ if (S && S.socialLogin && (S.socialLogin.facebook || S.socialLogin.google)) cons
 
 if (loi.length) { console.error('KIỂM TRA THẤT BẠI (' + loi.length + ' lỗi):\n- ' + loi.join('\n- ')); process.exit(1); }
 if (!require('./kiem-tra-gia.js').run()) process.exit(1);
-console.log('Kiểm tra đạt: cú pháp, ảnh, cờ "mẫu", dữ liệu, khóa bí mật đều ổn.');
+if (!require('./phan-cong.js').tuKiem()) process.exit(1);
+console.log('Kiểm tra đạt: cú pháp, ảnh, cờ "mẫu", dữ liệu, khóa bí mật, sơ đồ lane đều ổn.');
