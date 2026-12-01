@@ -45,4 +45,4 @@ Mở thư mục repo bằng Cursor. Để mô hình ở **Auto** (Settings → M
 ## Chạy ở đâu
 
 - Máy tính, VS Code: cài tiện ích Codex (`openai.chatgpt`). Codex đọc file này.
-- Chrome: mở ChatGPT, dùng Codex trên repo `lytaothoc1503/webmoi`. Cùng đọc file này. Chat thường không thấy repo thì dán kết quả của `node scripts/phan-cong.js loi-nho "mô tả việc"`.
+- Chrome: mở ChatGPT, dán mẫu `docs/agents/mau-chia-se-chatgpt.md` (hoặc `node scripts/phan-cong.js chia-se "việc cần thêm ý"`) để ChatGPT đọc và thêm ý. Codex trên repo thì đọc file này.

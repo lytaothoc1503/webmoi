@@ -1,5 +1,5 @@
 // Phân công AI agent theo lane. Chạy: node scripts/phan-cong.js
-// Lệnh: xem | giao "<việc>" | nhan | tra | kiem-tra | loi-nho | tu-kiem
+// Lệnh: xem | giao "<việc>" | nhan | tra | kiem-tra | loi-nho | chia-se | tu-kiem
 const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
@@ -385,6 +385,16 @@ function tuKiem() {
   return true;
 }
 
+function chiaSe(text) {
+  const tep = path.join(root, 'docs', 'agents', 'mau-chia-se-chatgpt.md');
+  const mau = fs.readFileSync(tep, 'utf8');
+  const khoi = mau.split('```');
+  const than = (khoi[1] || mau).trim();
+  const viec = String(text || '').trim() || '(để trống nếu chỉ muốn ChatGPT tự đề xuất)';
+  console.log(than.replace('{{VIEC}}', viec));
+  return 0;
+}
+
 function moTaConLai(argv) {
   const tuViec = lay(argv, 'viec');
   if (tuViec) return tuViec;
@@ -402,10 +412,11 @@ function main() {
   else if (lenh === 'tra') ma = tra(argv);
   else if (lenh === 'kiem-tra') ma = kiemTra(argv);
   else if (lenh === 'loi-nho') ma = loiNho(moTaConLai(argv), agent || 'chatgpt');
+  else if (lenh === 'chia-se') ma = chiaSe(moTaConLai(argv));
   else if (lenh === 'tu-kiem') ma = tuKiem() ? 0 : 1;
   else {
     console.error('Lệnh không có: ' + lenh);
-    console.error('Dùng: xem | giao | nhan | tra | kiem-tra | loi-nho | tu-kiem');
+    console.error('Dùng: xem | giao | nhan | tra | kiem-tra | loi-nho | chia-se | tu-kiem');
     ma = 1;
   }
   process.exit(ma);

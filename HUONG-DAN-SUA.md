@@ -18,6 +18,9 @@ Trên VS Code gõ (PowerShell): `git pull --rebase`. Trên điện thoại (gith
 | Điền tài khoản ngân hàng (hiện mã QR) | `config.js`, mục `bank`: tên ngân hàng, mã BIN, số tài khoản, chủ tài khoản. Nội dung QR chỉ tạo khi khách bấm "Tạo mã QR đặt phòng" |
 | Điền email nhận đơn | `config.js`, ô `email` trong `contacts` |
 
+## Gửi ChatGPT để thêm ý
+Mở file `docs/agents/mau-chia-se-chatgpt.md`, copy khối trong khung, dán vào ChatGPT. Muốn nói việc cụ thể thì sửa dòng "Việc chủ nhà muốn bạn xem" trước khi dán. ChatGPT chỉ thêm ý, chưa sửa web.
+
 ## Mở bằng Cursor
 Cài Cursor trên máy tính từ [cursor.com](https://cursor.com), rồi File → Open Folder và chọn thư mục repo này. Trong ô chat của Agent, nói việc cần làm. Cursor tự chia phần: mỗi agent một lane, agent rà soát chỉ đọc. Mục Models để **Auto**.
 
