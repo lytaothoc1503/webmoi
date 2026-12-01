@@ -1,0 +1,7 @@
+---
+description: Khi đụng trang quản trị
+globs: admin.html,auth.html,admin-auth.js,ai-tro-ly.js
+alwaysApply: false
+---
+
+File này thuộc lane `quan-tri`. Chỉ agent đó được sửa. Nhận lane trước: `node scripts/phan-cong.js nhan --lane quan-tri --agent cursor --viec "..."`.

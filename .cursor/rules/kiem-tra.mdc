@@ -1,0 +1,7 @@
+---
+description: Khi đụng script, quy tắc agent, hướng dẫn
+globs: scripts/**,docs/**,AGENTS.md,CLAUDE.md,README.md,HUONG-DAN-SUA.md,.cursor/**,.vscode/**,.github/**
+alwaysApply: false
+---
+
+File này thuộc lane `kiem-tra`. Chỉ agent đó được sửa. Nhận lane trước: `node scripts/phan-cong.js nhan --lane kiem-tra --agent cursor --viec "..."`.

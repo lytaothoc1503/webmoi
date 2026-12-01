@@ -18,6 +18,9 @@ Trên VS Code gõ (PowerShell): `git pull --rebase`. Trên điện thoại (gith
 | Điền tài khoản ngân hàng (hiện mã QR) | `config.js`, mục `bank`: tên ngân hàng, mã BIN, số tài khoản, chủ tài khoản. Nội dung QR chỉ tạo khi khách bấm "Tạo mã QR đặt phòng" |
 | Điền email nhận đơn | `config.js`, ô `email` trong `contacts` |
 
+## Mở bằng Cursor
+Cài Cursor trên máy tính từ [cursor.com](https://cursor.com), rồi File → Open Folder và chọn thư mục repo này. Trong ô chat của Agent, nói việc cần làm. Cursor tự chia phần: mỗi agent một lane, agent rà soát chỉ đọc. Mục Models để **Auto**.
+
 ## Khi nhờ nhiều AI cùng sửa
 Mỗi AI một việc, không đụng cùng một file. Trong VS Code: Ctrl+Shift+P > Tasks: Run Task > "Giao việc cho Agent", gõ việc cần làm (ví dụ `sửa giá phòng trên trang chủ`). Máy sẽ nói AI nào sửa file nào. Cài thêm tiện ích Codex (gợi ý sẵn) nếu muốn ChatGPT sửa ngay trong VS Code. Trên Chrome, mở ChatGPT và làm theo file `AGENTS.md`.
 

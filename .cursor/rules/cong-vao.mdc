@@ -1,0 +1,7 @@
+---
+description: Khi đụng tên miền, DNS, Cloudflare
+globs: CNAME,robots.txt,sitemap.xml,cloudflare/**,wrangler.jsonc,.assetsignore
+alwaysApply: false
+---
+
+File này thuộc lane `cong-vao`. Chỉ agent đó được sửa. Nhận lane trước: `node scripts/phan-cong.js nhan --lane cong-vao --agent cursor --viec "..."`.

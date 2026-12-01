@@ -1,0 +1,7 @@
+---
+description: Khi đụng nội dung giá, ảnh, liên hệ
+globs: data.js,config.js,images/**
+alwaysApply: false
+---
+
+File này thuộc lane `noi-dung`. Chỉ agent đó được sửa. Nhận lane trước: `node scripts/phan-cong.js nhan --lane noi-dung --agent cursor --viec "..."`.

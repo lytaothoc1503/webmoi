@@ -38,6 +38,10 @@ Sửa file JS thì được đổi đúng dòng `?v=` của file đó trong HTML
 - Chuỗi đưa vào `innerHTML` phải qua `esc()`.
 - Chữ Việt mới trên trang khách phải có bản Anh trong `i18n.js`.
 
+## Trong Cursor
+
+Mở thư mục repo bằng Cursor. Để mô hình ở **Auto** (Settings → Models). Agent viết mã nhận một lane. Agent `ra-soat` chỉ đọc. Hook từ chối sửa file khi lane chưa được `cursor` nhận.
+
 ## Chạy ở đâu
 
 - Máy tính, VS Code: cài tiện ích Codex (`openai.chatgpt`). Codex đọc file này.

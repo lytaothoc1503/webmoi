@@ -1,0 +1,12 @@
+---
+description: Cách Nhà của An muốn Cursor làm việc
+alwaysApply: true
+---
+
+Đây là web tĩnh Nhà của An Homestay Tà Xùa. Trả lời tiếng Việt có dấu, ngắn, kết luận trước. Tự sửa và tự chạy `node scripts/kiem-tra.js`.
+
+Mô hình: để Auto trong Cursor (Settings → Models). Repo không khóa một hãng. Viết mã bằng Agent, giao subagent đúng lane. Rà soát bằng subagent `ra-soat` (chỉ đọc).
+
+Trước khi sửa file, nhận đúng một lane. Không ghi mật khẩu, khóa bí mật, mã đơn, tên khách hay số điện thoại. Không bịa đối soát ngân hàng. Không bán tour có hướng dẫn viên. Chuỗi đưa vào `innerHTML` phải qua `esc()`. Chữ Việt mới trên trang khách phải có bản Anh trong `i18n.js`. Sửa JS thì đổi đúng dòng `?v=`.
+
+Luật chia file nằm ở `AGENTS.md`.

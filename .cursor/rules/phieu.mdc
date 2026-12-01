@@ -1,0 +1,7 @@
+---
+description: Khi đụng phiếu và trang đối tác
+globs: phieu.js,phieu.html,bieu-mau.js,fuli8386.html
+alwaysApply: false
+---
+
+File này thuộc lane `phieu`. Chỉ agent đó được sửa. Nhận lane trước: `node scripts/phan-cong.js nhan --lane phieu --agent cursor --viec "..."`.

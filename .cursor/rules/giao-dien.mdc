@@ -1,0 +1,7 @@
+---
+description: Khi đụng trang khách
+globs: index.html,app.js,account.js,i18n.js,ux.css,ux.js,effects.js,gsap-anim.js,favicon.svg,chinh-sach.html,san-may-ta-xua.html
+alwaysApply: false
+---
+
+File này thuộc lane `giao-dien`. Chỉ agent đó được sửa. Nhận lane trước: `node scripts/phan-cong.js nhan --lane giao-dien --agent cursor --viec "..."`.

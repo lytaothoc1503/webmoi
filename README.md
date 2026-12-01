@@ -61,7 +61,7 @@ Hệ thống **không** kết nối API ngân hàng: admin tự kiểm tra sao k
 - Web không bán tour có hướng dẫn viên (cờ `toursBookable` = false) vì chủ nhà là hộ kinh doanh cá thể.
 
 ## Nhiều AI cùng sửa
-Mỗi agent một phần, tránh sửa trùng file: `node scripts/phan-cong.js giao "mô tả việc"`. Bản đồ lane và cách nối Codex / ChatGPT nằm ở [AGENTS.md](AGENTS.md). Trong VS Code: Ctrl+Shift+P > Tasks: Run Task > "Giao việc cho Agent".
+Mỗi agent một phần, tránh sửa trùng file: `node scripts/phan-cong.js giao "mô tả việc"`. Bản đồ lane và cách nối Codex / ChatGPT nằm ở [AGENTS.md](AGENTS.md). Trong VS Code: Ctrl+Shift+P > Tasks: Run Task > "Giao việc cho Agent". Trong Cursor: mở thư mục này, để Models ở Auto, nói việc trong ô Agent.
 
 ## Tài liệu liên quan
 - [CLAUDE.md](CLAUDE.md): kiến trúc chi tiết, quy trình làm việc, danh sách việc còn lại (dành cho trợ lý).

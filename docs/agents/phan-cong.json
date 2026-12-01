@@ -16,6 +16,10 @@
   "thuTuLuong": ["may-chu", "noi-dung", "giao-dien", "phieu", "quan-tri", "cong-vao", "kiem-tra"],
   "songSong": ["giao-dien", "phieu", "quan-tri"],
   "agent": ["cursor", "codex", "chatgpt", "claude", "copilot", "chu-nha"],
+  "moHinh": {
+    "cachChon": "auto",
+    "ghiChu": "Trong Cursor để Models ở Auto. Repo không khóa một hãng mô hình. Agent ra-soat chỉ đọc."
+  },
   "boQua": ["vendor/", "node_modules/", ".wrangler/"],
   "suaDongV": ["index.html", "admin.html", "auth.html", "fuli8386.html", "phieu.html"],
   "cam": [

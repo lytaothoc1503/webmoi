@@ -106,7 +106,8 @@ function xem() {
   const { con, het } = docKhoa(soDo);
   console.log('Luồng một lượt khách mở web:');
   soDo.luong.forEach((b, i) => console.log((i + 1) + '. ' + b));
-  console.log('\nMỗi agent một lane. Lane đang khóa thì agent khác không sửa file của lane đó.');
+  console.log('\nMô hình: để Auto trong Cursor (Settings → Models). Repo không khóa một hãng.');
+  console.log('Mỗi agent một lane. Lane đang khóa thì agent khác không sửa file của lane đó.');
   console.log('Giao diện, phiếu và quản trị không chung file nên được làm song song, sau máy chủ và nội dung.\n');
   for (const lane of sapXep(soDo.lane, soDo)) {
     inLane(lane);
@@ -410,5 +411,33 @@ function main() {
   process.exit(ma);
 }
 
+function chiLaDongV(a, b) {
+  const strip = (s) => String(s).replace(/\?v=[^"'\s]*/g, '?v=');
+  return strip(a) === strip(b) && /\?v=/.test(String(a) + String(b));
+}
+
+function duocSua(file, agent, tuyChon) {
+  const soDo = docJson(soDoPath);
+  let f = String(file || '').replace(/\\/g, '/');
+  const goc = root.replace(/\\/g, '/');
+  if (f.startsWith(goc + '/')) f = f.slice(goc.length + 1);
+  if (f.startsWith('./')) f = f.slice(2);
+  if (!f || boQua(f, soDo)) return { ok: true, message: '' };
+  const lane = laneCuaFile(f, soDo);
+  if (!lane) return { ok: false, message: f + ': chưa thuộc lane nào.' };
+  const { con } = docKhoa(soDo);
+  const giu = con.find((k) => k.lane === lane.id);
+  const cuaMinh = con.some((k) => k.agent === agent);
+  const oldS = tuyChon && tuyChon.old;
+  const newS = tuyChon && tuyChon.neu;
+  const chiV = (soDo.suaDongV || []).includes(f) && oldS != null && newS != null && chiLaDongV(oldS, newS);
+  if (chiV && cuaMinh) return { ok: true, message: '' };
+  const laneBuoc = tuyChon && tuyChon.laneBuoc;
+  if (laneBuoc && laneBuoc !== lane.id) return { ok: false, message: 'Agent ' + laneBuoc + ' không sửa file của lane ' + lane.id + '.' };
+  if (!giu) return { ok: false, message: 'Lane ' + lane.id + ' chưa được nhận. Chạy: node scripts/phan-cong.js nhan --lane ' + lane.id + ' --agent ' + agent + ' --viec "..."' };
+  if (giu.agent !== agent) return { ok: false, message: 'Lane ' + lane.id + ' đang do ' + giu.agent + ' giữ: ' + giu.viec };
+  return { ok: true, message: '' };
+}
+
 if (require.main === module) main();
-module.exports = { tuKiem };
+module.exports = { tuKiem, duocSua };

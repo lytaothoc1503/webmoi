@@ -1,0 +1,7 @@
+---
+description: Khi đụng file máy chủ Supabase
+globs: supabase/**
+alwaysApply: false
+---
+
+File này thuộc lane `may-chu`. Chỉ agent đó được sửa. Nhận lane trước: `node scripts/phan-cong.js nhan --lane may-chu --agent cursor --viec "..."`.
