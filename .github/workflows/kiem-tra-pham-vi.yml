@@ -1,0 +1,24 @@
+name: Kiểm tra phạm vi PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra-pham-vi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Thử các tình huống kiểm tra phạm vi
+        run: node --test scripts/kiem-tra-pham-vi-pr.test.js
+      - name: Kiểm tra file thay đổi trong PR
+        run: node scripts/kiem-tra-pham-vi-pr.js
