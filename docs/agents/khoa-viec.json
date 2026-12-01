@@ -1,3 +1,10 @@
 {
-  "khoa": []
+  "khoa": [
+    {
+      "lane": "kiem-tra",
+      "agent": "codex",
+      "viec": "Thêm kiểm tra phạm vi sửa file cho pull request",
+      "luc": "2026-12-01T11:56:40.570Z"
+    }
+  ]
 }
