@@ -18,6 +18,9 @@ Trên VS Code gõ (PowerShell): `git pull --rebase`. Trên điện thoại (gith
 | Điền tài khoản ngân hàng (hiện mã QR) | `config.js`, mục `bank`: tên ngân hàng, mã BIN, số tài khoản, chủ tài khoản. Nội dung QR chỉ tạo khi khách bấm "Tạo mã QR đặt phòng" |
 | Điền email nhận đơn | `config.js`, ô `email` trong `contacts` |
 
+## Khi nhờ nhiều AI cùng sửa
+Mỗi AI một việc, không đụng cùng một file. Trong VS Code: Ctrl+Shift+P > Tasks: Run Task > "Giao việc cho Agent", gõ việc cần làm (ví dụ `sửa giá phòng trên trang chủ`). Máy sẽ nói AI nào sửa file nào. Cài thêm tiện ích Codex (gợi ý sẵn) nếu muốn ChatGPT sửa ngay trong VS Code. Trên Chrome, mở ChatGPT và làm theo file `AGENTS.md`.
+
 ## Lưu ý để web không lỗi
 - Giữ nguyên dấu nháy `'`, dấu phẩy `,` ở cuối mỗi dòng và các ngoặc `{ }` `[ ]`.
 - Số tiền viết liền, không có dấu chấm: `850000`, không viết `850.000`.

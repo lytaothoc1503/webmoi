@@ -1,6 +1,7 @@
 {
     "recommendations": [
         "anthropic.claude-code",
-        "github.copilot-chat"
+        "github.copilot-chat",
+        "openai.chatgpt"
     ]
 }

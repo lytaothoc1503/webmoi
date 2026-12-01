@@ -60,6 +60,9 @@ Hệ thống **không** kết nối API ngân hàng: admin tự kiểm tra sao k
 - Chỉ dùng ảnh và thông tin của chính Nhà của An; không ghi nguồn bên ngoài lên web.
 - Web không bán tour có hướng dẫn viên (cờ `toursBookable` = false) vì chủ nhà là hộ kinh doanh cá thể.
 
+## Nhiều AI cùng sửa
+Mỗi agent một phần, tránh sửa trùng file: `node scripts/phan-cong.js giao "mô tả việc"`. Bản đồ lane và cách nối Codex / ChatGPT nằm ở [AGENTS.md](AGENTS.md). Trong VS Code: Ctrl+Shift+P > Tasks: Run Task > "Giao việc cho Agent".
+
 ## Tài liệu liên quan
 - [CLAUDE.md](CLAUDE.md): kiến trúc chi tiết, quy trình làm việc, danh sách việc còn lại (dành cho trợ lý).
 - [HUONG-DAN-SUA.md](HUONG-DAN-SUA.md): hướng dẫn sửa nhanh cho chủ nhà.

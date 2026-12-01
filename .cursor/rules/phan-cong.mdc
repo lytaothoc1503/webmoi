@@ -1,0 +1,10 @@
+---
+description: Phân công lane trước khi agent sửa file, tránh đụng cùng một phần
+alwaysApply: true
+---
+
+Trước khi sửa file trong repo này, chạy `node scripts/phan-cong.js giao "<việc>"`.
+
+Chỉ nhận và sửa một lane (`node scripts/phan-cong.js nhan`). Lane đã có khóa của agent khác thì dừng, không sửa file của lane đó. Giao diện, phiếu và quản trị không chung file nên được làm song song. Máy chủ và nội dung làm trước phần màn hình.
+
+Sửa JS thì chỉ đổi đúng dòng `?v=` ở HTML lane khác. Xong thì `node scripts/kiem-tra.js` và trả khóa bằng `node scripts/phan-cong.js tra`. Chi tiết nằm ở `AGENTS.md`.

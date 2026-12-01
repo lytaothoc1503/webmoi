@@ -1,0 +1,88 @@
+{
+  "hetHanGio": 6,
+  "luong": [
+    "Người dùng nhập tên miền",
+    "Domain dẫn tới web",
+    "DNS tìm địa chỉ máy chủ",
+    "Hosting (GitHub Pages qua Cloudflare) nhận yêu cầu",
+    "Frontend tải HTML, CSS, JavaScript",
+    "Người dùng thao tác (đặt phòng, tra cứu, đăng nhập)",
+    "Frontend gọi Supabase",
+    "Backend xử lý (RLS hoặc Edge Function)",
+    "Database đọc hoặc ghi đơn",
+    "Backend trả kết quả",
+    "Frontend hiện lên màn hình"
+  ],
+  "thuTuLuong": ["may-chu", "noi-dung", "giao-dien", "phieu", "quan-tri", "cong-vao", "kiem-tra"],
+  "songSong": ["giao-dien", "phieu", "quan-tri"],
+  "agent": ["cursor", "codex", "chatgpt", "claude", "copilot", "chu-nha"],
+  "boQua": ["vendor/", "node_modules/", ".wrangler/"],
+  "suaDongV": ["index.html", "admin.html", "auth.html", "fuli8386.html", "phieu.html"],
+  "cam": [
+    "Không bịa đối soát ngân hàng tự động. Admin tự xem sao kê rồi xác nhận.",
+    "Không bán tour có hướng dẫn viên. toursBookable giữ false.",
+    "Số tài khoản và mã QR chỉ hiện khi đơn còn chờ thanh toán.",
+    "Không ghi mật khẩu, khóa bí mật, mã đơn, tên khách hay số điện thoại vào repo.",
+    "Chuỗi chèn vào innerHTML phải qua esc().",
+    "Chữ Việt mới trên trang khách phải có bản Anh trong i18n.js.",
+    "Sửa file JS thì đổi đúng dòng ?v= của file đó. Không sửa phần HTML của lane khác."
+  ],
+  "lane": [
+    {
+      "id": "may-chu",
+      "ten": "Máy chủ",
+      "tang": "Backend, API, Database",
+      "viec": "Bảng, quyền RLS, hàm Edge Function, quy tắc giá trên máy chủ.",
+      "file": ["supabase/"],
+      "tuKhoa": ["supabase", "migration", "sql", "rls", "edge function", "backend", "database", "cơ sở dữ liệu", "bảng bookings", "hàm đăng ký"]
+    },
+    {
+      "id": "noi-dung",
+      "ten": "Nội dung",
+      "tang": "Dữ liệu trang đọc được",
+      "viec": "Giá, phòng, ảnh, chữ, liên hệ, ngân hàng trong config.",
+      "file": ["data.js", "config.js", "images/"],
+      "tuKhoa": ["giá phòng", "hạng phòng", "ảnh", "menu", "cà phê", "coffee", "hero", "faq", "đánh giá", "dịch vụ", "ngân hàng", "hotline", "liên hệ", "data.js", "config.js"]
+    },
+    {
+      "id": "giao-dien",
+      "ten": "Giao diện khách",
+      "tang": "Frontend",
+      "viec": "Trang khách nhìn thấy và bấm: đặt phòng, tra cứu, tài khoản, bản dịch.",
+      "file": ["index.html", "app.js", "account.js", "i18n.js", "ux.css", "ux.js", "effects.js", "gsap-anim.js", "favicon.svg", "chinh-sach.html", "san-may-ta-xua.html"],
+      "tuKhoa": ["giao diện", "trang chủ", "nút", "css", "tiếng anh", "i18n", "đặt phòng", "tra cứu", "tài khoản", "đăng ký", "hiệu ứng", "điện thoại"]
+    },
+    {
+      "id": "phieu",
+      "ten": "Phiếu và đối tác",
+      "tang": "Frontend phiếu",
+      "viec": "Phiếu xác nhận, biểu mẫu in, trang Fuli8386.",
+      "file": ["phieu.js", "phieu.html", "bieu-mau.js", "fuli8386.html"],
+      "tuKhoa": ["phiếu", "biểu mẫu", "fuli", "đối tác", "xuất ảnh", "in pdf"]
+    },
+    {
+      "id": "quan-tri",
+      "ten": "Quản trị",
+      "tang": "Frontend nhà",
+      "viec": "Trang admin, đăng nhập quản trị, đối soát, hoàn trả, trợ lý soạn lời nhờ.",
+      "file": ["admin.html", "admin-auth.js", "auth.html", "ai-tro-ly.js"],
+      "tuKhoa": ["admin", "quản trị", "đối soát", "hoàn trả", "thu chi", "mã 2 bước", "đăng nhập quản trị"]
+    },
+    {
+      "id": "cong-vao",
+      "ten": "Cổng vào",
+      "tang": "Domain, DNS, Hosting, SSL, CDN",
+      "viec": "Tên miền, Cloudflare, Worker báo đơn, sitemap.",
+      "file": ["CNAME", "robots.txt", "sitemap.xml", "cloudflare/", "wrangler.jsonc", ".assetsignore"],
+      "tuKhoa": ["cloudflare", "dns", "hosting", "tên miền", "domain", "ssl", "cdn", "github pages", "worker", "báo đơn"]
+    },
+    {
+      "id": "kiem-tra",
+      "ten": "Kiểm tra",
+      "tang": "Công cụ",
+      "viec": "Script kiểm tra, hook, phân công agent, hướng dẫn trong repo.",
+      "file": ["scripts/", "package.json", "package-lock.json", "docs/", "HUONG-DAN-SUA.md", "README.md", "SECURITY.md", "TASKS.md", ".vscode/", ".cursor/", ".githooks/", ".gitignore", "AGENTS.md", "CLAUDE.md", ".devcontainer/", ".github/", ".bolt/"],
+      "tuKhoa": ["kiểm tra", "script", "hook", "phân công", "agent"]
+    }
+  ]
+}

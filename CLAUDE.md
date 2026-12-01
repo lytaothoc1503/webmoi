@@ -41,6 +41,7 @@ Chủ dự án: **Thóc** (người Việt, mới học code). Dự án: web **N
 | `ai-tro-ly.js` | Mục Trợ Lý AI trong admin (soạn "lời nhờ" để dán vào AI ngoài) |
 | `cloudflare/thong-bao/` | Worker `anhomestay-web`: báo đơn qua Gmail (Queue + Email Routing) + kho ảnh R2 |
 | `scripts/kiem-tra.js`, `scripts/dong-bo.ps1` | Kiểm tra tự động; đồng bộ GitHub cho chủ dự án |
+| `scripts/phan-cong.js`, `AGENTS.md` | Chia lane cho Codex, ChatGPT, Cursor, VS Code để không sửa trùng file |
 | `images/` | Ảnh web (ưu tiên `.webp`); `sitemap.xml`, `robots.txt`, `CNAME` ở gốc |
 | `HUONG-DAN-SUA.md`, `README.md` | Hướng dẫn sửa nhanh cho chủ nhà; giới thiệu và cài đặt Supabase |
 | `TASKS.md`, `SECURITY.md` | Bản cũ (chia việc 2 máy; mẫu mặc định của GitHub), không theo dõi việc ở đó: danh sách việc duy nhất nằm ở cuối file này |
@@ -55,7 +56,7 @@ Chủ dự án: **Thóc** (người Việt, mới học code). Dự án: web **N
 **Sửa 20/10:** phiên bản trước (`phieu.js` mục cảnh báo + tin nhắn mẫu `sai_nd`) từng lọt câu "Hệ thống ghi nhận... trùng khớp số tiền" và nhắc "Bộ phận Kế toán"/"Phòng Kinh doanh" — ngụ ý có hệ thống tự động khớp số tiền + phòng ban trong khi nhà là hộ kinh doanh cá thể, một người xử lý thủ công. Đã sửa lại thành chữ trung thực (nhà tự kiểm tra sao kê, không nhắc hệ thống/phòng ban nào). KHÔNG lặp lại kiểu diễn đạt này dù chủ dự án diễn đạt gần giống — xem mục Lưu ý thật.
 
 **Tra mã đơn có phiếu đầy đủ (19/10):** `trackOrder` (app.js) dùng `rowToOrder(r)` lấy MỌI trường từ `track_booking` (kể cả `slip_*` admin lưu) nên khách nào, máy nào tra cũng thấy đúng bản mới nhất; `lookupExtras(o)` hiện ngay ảnh phiếu (`NCA_slip(slipArgs(o))`, dùng chung tham số với `phieu.html`, đơn sai nội dung CK ra phiếu cam) + nút Tải ảnh phiếu (PNG, `saveSlipImage` tự nạp `vendor/html2canvas.min.js`, luôn xuất khổ ngang), In/PDF, Sao chép link phiếu, và khung Hỗ trợ (Messenger, hotline, sao chép mã, chỉ đường, chính sách đổi/hủy, FAQ, mẹo theo trạng thái). Khung phiếu trong ô tra cứu dùng container query (`.lk-slip-box`) để tự xếp dọc khi hẹp. Lịch sử đơn (`refreshHistory`) cũng đồng bộ đủ trường. `phieu.html` có thêm nút Tải ảnh phiếu và Gọi hotline. SĐT khách KHÔNG hiện khi tra mã (`track_booking` không trả SĐT, giữ riêng tư).
-**Lưu ý kiểm tra:** `scripts/kiem-tra.js` soát cú pháp mọi file JS của web (`config`, `data`, `app`, `account`, `i18n`, `admin-auth`, `phieu`, `bieu-mau`, `ai-tro-ly`); thêm file JS mới thì thêm vào danh sách đó. Migration chạy tay trong SQL Editor theo thứ tự tên file.
+**Lưu ý kiểm tra:** `scripts/kiem-tra.js` soát cú pháp mọi file JS của web (`config`, `data`, `app`, `account`, `i18n`, `admin-auth`, `phieu`, `bieu-mau`, `ai-tro-ly`, `scripts/phan-cong.js`) và sơ đồ lane không chồng file; thêm file JS mới thì thêm vào danh sách đó. Migration chạy tay trong SQL Editor theo thứ tự tên file.
 | `supabase/migrations/` | SQL tạo bảng và quyền |
 
 ## Mục Khám phá Tà Xùa
@@ -143,6 +144,11 @@ STK/QR chỉ hiện cho khách có đơn đang **chờ chuyển khoản** (cửa
 3. Mọi chuỗi chèn vào `innerHTML` phải đi qua `esc()`.
 4. Kiểm tra cả điện thoại (390px) và máy tính (1366px) sau khi sửa giao diện.
 5. Commit tiếng Việt ngắn gọn rồi `git push`.
+
+## Phân công AI Agent
+Nhiều agent (Cursor, Codex trong VS Code, ChatGPT trên Chrome, Claude, Copilot) cùng sửa thì mỗi agent một lane. Sơ đồ nằm ở `docs/agents/phan-cong.json`, khóa việc ở `docs/agents/khoa-viec.json`, luật ngắn ở `AGENTS.md` (Codex và ChatGPT đọc file này).
+
+Trước khi sửa: `node scripts/phan-cong.js giao "mô tả việc"`, rồi `nhan` đúng một lane. Lane đã khóa thì agent khác không đụng file đó. Việc xuyên nhiều tầng làm lần lượt theo luồng web: máy chủ (backend, API, database) → nội dung → giao diện / phiếu / quản trị (ba lane này không chung file, được làm song song) → cổng vào (domain, DNS, hosting) → kiểm tra. Sửa JS thì chỉ được đổi đúng dòng `?v=` ở HTML của lane khác. Xong thì `tra` khóa. Khóa tự hết hạn sau 6 giờ. Không cần khóa API trả phí: tiện ích Codex (`openai.chatgpt`) và file `AGENTS.md` là chỗ nối. Chat thường trên Chrome dán kết quả `node scripts/phan-cong.js loi-nho "mô tả việc"`.
 
 ## Trạng thái hiện tại
 **Đã có:** đặt phòng + QR, tra cứu đơn, đăng ký SĐT, tiếng Anh, thư viện ảnh thật, tour/dịch vụ công khai, SEO cơ bản (canonical, sitemap, schema), RLS.
