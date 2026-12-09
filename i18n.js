@@ -709,6 +709,7 @@
 "MB Bank (Quân Đội)": "MB Bank (Military Commercial Joint Stock Bank)",
 "MB Bank (Ngân hàng TMCP Quân đội)": "MB Bank (Military Commercial Joint Stock Bank)",
 "NCB - Ngân hàng TMCP Quốc Dân": "NCB - National Citizen Commercial Joint Stock Bank",
+"ACB - Ngân hàng TMCP Á Châu": "ACB - Asia Commercial Joint Stock Bank",
 "Đã ghi nhận thanh toán của bạn": "Your payment has been recorded",
 "Bạn thử lại hoặc nhắn Facebook của nhà nhé.": "Please try again or message us on Facebook.",
 "Hãy nhập đủ": "Please enter the full",
