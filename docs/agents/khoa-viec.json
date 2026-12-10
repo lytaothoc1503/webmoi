@@ -1,3 +1,10 @@
 {
-  "khoa": []
+  "khoa": [
+    {
+      "lane": "noi-dung",
+      "agent": "cursor",
+      "viec": "Tăng phiên bản config.js để bỏ cache STK cũ",
+      "luc": "2026-12-10T14:47:01.808Z"
+    }
+  ]
 }
