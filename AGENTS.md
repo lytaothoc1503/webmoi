@@ -38,6 +38,10 @@ Sửa file JS thì được đổi đúng dòng `?v=` của file đó trong HTML
 - Chuỗi đưa vào `innerHTML` phải qua `esc()`.
 - Chữ Việt mới trên trang khách phải có bản Anh trong `i18n.js`.
 
+## Pull request
+
+Thêm đúng một dòng `Lane: <id>` vào mô tả PR, ví dụ `Lane: kiem-tra`. Bước kiểm tra trên GitHub đối chiếu các file thay đổi với sơ đồ lane ở nhánh đích. File chưa có lane cũng báo lỗi. HTML thuộc lane khác chỉ được đổi giá trị `?v=` của thẻ script trỏ đến đúng file JS đã sửa trong lane của PR.
+
 ## Trong Cursor
 
 Mở thư mục repo bằng Cursor. Để mô hình ở **Auto** (Settings → Models). Agent viết mã nhận một lane. Agent `ra-soat` chỉ đọc. Hook từ chối sửa file khi lane chưa được `cursor` nhận.
