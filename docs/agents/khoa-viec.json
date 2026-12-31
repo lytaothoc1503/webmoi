@@ -2,9 +2,9 @@
   "khoa": [
     {
       "lane": "noi-dung",
-      "agent": "codex",
-      "viec": "Cập nhật tài khoản nhận tiền đặt phòng Sacombank trong config.js",
-      "luc": "2026-12-16T06:29:51.046Z"
+      "agent": "cursor",
+      "viec": "Đổi STK nhận cọc sang ACB PHAM TRUONG GIANG",
+      "luc": "2026-12-31T13:51:14.756Z"
     }
   ]
 }
